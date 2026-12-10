@@ -1,0 +1,15 @@
+name,function,args,expected,timeout_ms
+basic_example,solution,"[[1, 2, 5], 11]","3",1000
+unreachable_amount,solution,"[[2], 3]","-1",1000
+zero_amount,solution,"[[1], 0]","0",1000
+single_coin_exact,solution,"[[2], 4]","2",1000
+single_coin_unreachable,solution,"[[2], 5]","-1",1000
+multiple_denominations,solution,"[[1, 3, 4], 6]","2",1000
+larger_combination,solution,"[[2, 5, 10, 1], 27]","4",1000
+amount_smaller_than_coins,solution,"[[5, 10], 3]","-1",1000
+unsorted_coins,solution,"[[5, 1, 2], 11]","3",1000
+repeated_denomination,solution,"[[1, 1, 2], 4]","2",1000
+zero_coin_ignored,solution,"[[0, 1, 3], 4]","2",1000
+no_usable_coins,solution,"[[0, -2], 4]","-1",1000
+negative_amount,solution,"[[1, 2], -1]","-1",1000
+max_amount,solution,"[[1, 2, 5], 10000]","2000",1000
