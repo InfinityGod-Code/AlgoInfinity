@@ -19,15 +19,12 @@ class Solution:
                 index + 1,
                 current_sum + nums[index]
             )
-
             negative = target_sum(
                 index + 1,
                 current_sum - nums[index]
             )
             memo[(index, current_sum)] = positive + negative
-
             return memo[(index, current_sum)]
-
         return target_sum(0, 0)
 
 
