@@ -4,6 +4,14 @@
 
 This is an unbounded knapsack problem: each item can be chosen multiple times. There is no item-index limit, only a capacity limit.
 
+The three implementations are kept separately:
+
+- [main.py](main.py): top-down recursion with memoization
+- [main_recursive.py](main_recursive.py): plain recursion without memoization
+- [main_dp.py](main_dp.py): bottom-up dynamic programming
+
+`main.py` switches to bottom-up iteration when the estimated recursive depth approaches Python's recursion limit, so maximum-capacity inputs remain supported.
+
 For a capacity `W`, the maximum value is:
 
 ```text
@@ -52,8 +60,8 @@ Therefore, the answer is `3`.
 
 ## Complexity
 
-- Time: `O(n * W)`
-- Space: `O(W)`
+- Memoized recursion and bottom-up DP: time `O(n * W)`, space `O(W)`
+- Plain recursion: exponential time in the capacity in the worst case, with recursion-stack space proportional to the number of selected items
 
 ## 0/1 vs Unbounded
 

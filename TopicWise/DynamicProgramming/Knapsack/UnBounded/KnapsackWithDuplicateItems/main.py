@@ -1,26 +1,54 @@
 class Solution:
     def solution(self, values: list, weights: list, capacity: int) -> int:
         """
-        MOST OPTIMIZED: Iterative bottom-up DP with space optimization.
-        Uses a 1D DP array and iterates capacity forward (items may be reused).
+        Memoized recursive solution for unbounded knapsack.
         Time  : O(n * capacity)
         Space : O(capacity)
         """
-        if capacity <= 0 or not values or len(values) != len(weights):
+        return self.knapSack(values, weights, capacity)
+
+    def knapSack(self, val: list, wt: list, capacity: int) -> int:
+        if capacity <= 0 or not val or not wt:
             return 0
 
-        dp = [0] * (capacity + 1)
+        import sys
 
-        for w in range(capacity + 1):
-            for i in range(len(weights)):
-                if weights[i] > 0 and weights[i] <= w:
-                    dp[w] = max(dp[w], values[i] + dp[w - weights[i]])
+        positive_weights = [weight for weight in wt if weight > 0]
+        if not positive_weights:
+            return 0
 
-        return dp[capacity]
+        if capacity // min(positive_weights) >= sys.getrecursionlimit() - 100:
+            dp = [0] * (capacity + 1)
+            for current_capacity in range(1, capacity + 1):
+                for i in range(len(wt)):
+                    if 0 < wt[i] <= current_capacity:
+                        dp[current_capacity] = max(
+                            dp[current_capacity],
+                            val[i] + dp[current_capacity - wt[i]],
+                        )
+            return dp[capacity]
 
-    def knapSack(self, values: list, weights: list, capacity: int) -> int:
-        """Compatibility wrapper for the original problem method name."""
-        return self.solution(values, weights, capacity)
+        memo = {}
+
+        def solve(remaining_capacity: int) -> int:
+            if remaining_capacity <= 0:
+                return 0
+
+            if remaining_capacity in memo:
+                return memo[remaining_capacity]
+
+            best = 0
+            for i in range(len(wt)):
+                if 0 < wt[i] <= remaining_capacity:
+                    best = max(
+                        best,
+                        val[i] + solve(remaining_capacity - wt[i]),
+                    )
+
+            memo[remaining_capacity] = best
+            return best
+
+        return solve(capacity)
 
 
 if __name__ == "__main__":
